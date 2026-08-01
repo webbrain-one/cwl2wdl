@@ -184,9 +184,15 @@ class CwlParser(object):
 
     def __parse_cwl_inputs(self, cwl_inputs):
         inputs = []
+        if isinstance(cwl_inputs, dict):
+            cwl_inputs = []
+            for k, v in cwl_inputs.items():
+                inp = dict(v) if isinstance(v, dict) else {}
+                inp['id'] = k
+                cwl_inputs.append(inp)
         for cwl_input in cwl_inputs:
             name = self.__check_variable_value_for_reserved_syntax(
-                cwl_input['id'].strip("#")
+                cwl_input.get('id', '').strip("#")
             )
             is_required = self.__check_if_required(cwl_input['type'])
             variable_type = self.__remap_type_cwl2wdl(cwl_input['type'])
@@ -226,9 +232,15 @@ class CwlParser(object):
 
     def __parse_cwl_outputs(self, cwl_outputs):
         outputs = []
+        if isinstance(cwl_outputs, dict):
+            cwl_outputs = []
+            for k, v in cwl_outputs.items():
+                outp = dict(v) if isinstance(v, dict) else {}
+                outp['id'] = k
+                cwl_outputs.append(outp)
         for cwl_output in cwl_outputs:
             name = self.__check_variable_value_for_reserved_syntax(
-                cwl_output['id'].strip("#")
+                cwl_output.get('id', '').strip("#")
             )
             is_required = self.__check_if_required(cwl_output['type'])
             variable_type = self.__remap_type_cwl2wdl(cwl_output['type'])
